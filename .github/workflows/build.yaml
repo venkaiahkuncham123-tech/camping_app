@@ -26,8 +26,6 @@ jobs:
         with:
           node-version: ${{ matrix.node-verison }}
       - name: installing dependencies
-        run: npm install
-      - name: building application
-        run: npm build
+        run: npm test
       
     
