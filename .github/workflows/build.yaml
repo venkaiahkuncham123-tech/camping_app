@@ -42,7 +42,7 @@ jobs:
       - name: building image
         run: |
           docker build -t venkaiahk/camp:v1 .
-          dcoker push venkaiahk/camp:v1
+          docker push venkaiahk/camp:v1
         
 
     
