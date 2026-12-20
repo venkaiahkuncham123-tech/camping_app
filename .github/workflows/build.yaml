@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        node-verison: [ '16','18','20']
+        node-verison: ['16','18','20']
     steps:
       - name: git checkout
         uses: actions/checkout@v7
@@ -26,8 +26,8 @@ jobs:
         with:
           node-version: ${{ matrix.node-verison }}
       - name: installing dependencies
-        run: npm test
+        run: npm ci --omit=dev
       - name: building application
-        run: npm start
+        run: npm test
       
     
