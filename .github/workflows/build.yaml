@@ -15,6 +15,7 @@ jobs:
         uses: actions/checkout@v7
   node_js_setup:
     runs-on: ubuntu-22.04
+    needs: git_checkout
     strategy:
       matrix:
         node-verison: ['20']
@@ -29,7 +30,21 @@ jobs:
         run: npm install
       - name: testing application
         run: npm test
-      - name: building application
-        run: npm run build
+      - name: docker instalaion
+        uses: docker/setup-qemu-action@v4
+      - name: dcoker build
+        uses: docker/setup-buildx-action@v4
+      - name: login to dcoker
+        uses: docker/setup-login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+      - name: building image
+        run: |
+          docker build -t venkaiahk/camp:v1
+          dcoker push venkaiahk/camp:v1
+        
+
+    
       
     
