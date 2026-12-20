@@ -28,6 +28,6 @@ jobs:
       - name: installing dependencies
         run: npm test
       - name: building application
-        run: npm run build
+        run: npm start
       
     
