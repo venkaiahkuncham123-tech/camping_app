@@ -41,7 +41,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
       - name: building image
         run: |
-          docker build -t venkaiahk/camp:v1
+          docker build -t venkaiahk/camp:v1 .
           dcoker push venkaiahk/camp:v1
         
 
